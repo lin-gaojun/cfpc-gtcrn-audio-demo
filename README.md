@@ -1,13 +1,17 @@
-# CFPC & GTCRN · Audio & Spectrogram Comparison
+# Speech Enhancement · Audio & Spectrogram Comparison
 
 [Open the audio demo](https://lin-gaojun.github.io/cfpc-gtcrn-audio-demo/)
 
-6 DNS3 recordings, with eight tracks each: Clean, Noisy, SC-GTCRN, DC-GTCRN, CFPC (3 iterations), H-GTCRN-CFPC-Stream, H-GTCRN-CFPC3-WPE and H-GTCRN (IVA mask). Stream uses its dedicated epoch-86 weights. SC, DC and Stream run framewise with ONNX Runtime.
+6 DNS3 recordings with 11 tracks each.
 
-- Replay the same 3 s context or 1.2 s focus interval in A/B, with looping, reverse order and optional level matching.
-- Drag any spectrogram to zoom all eight tracks to the same time and frequency range.
-- Play full recordings and download the original WAV files.
+- **Reference signals** — Clean and Noisy.
+- **Causal models** — SC-GTCRN, DC-GTCRN and H-GTCRN-CFPC-Stream (dedicated epoch 86), using framewise ONNX Runtime.
+- **Noncausal methods** — CFPC (3 iterations), H-GTCRN-CFPC3-WPE, H-GTCRN (IVA mask), AuxIVA (20 iterations) †, ILRMA (50 iterations) † and OGIVE-a-ng (200 iterations).
 
-16 kHz · 10 s · SNR −20 dB · 4 cm microphone spacing. PESQ-WB and ESTOI cover the full recordings and the 3 s excerpts. All tracks within a recording share one spectrogram color scale. Playback-level matching uses a fixed gain per track. WAV files and scores use the original audio levels.
+Replay the same excerpt in A/B, loop, reverse the order and optionally match active levels with a fixed gain for each track in the current pair. Drag a spectrogram to zoom all tracks together, play the full recordings or download the original WAV files.
+
+16 kHz · 10 s · SNR −20 dB · 4 cm microphone spacing. PESQ-WB and ESTOI are shown for full recordings and 3 s excerpts. Tracks share the same spectrogram color scale.
+
+† AuxIVA and ILRMA use the output channel with higher full-recording, 512-tap target-reference SDR.
 
 [DNS Challenge 3 audio credits and licenses](https://github.com/microsoft/DNS-Challenge/blob/master/README-DNS3.md#dataset-licenses)
