@@ -2,11 +2,11 @@
 
 [Open the audio demo](https://lin-gaojun.github.io/cfpc-gtcrn-audio-demo/)
 
-6 DNS3 recordings with 11 tracks each.
+6 DNS3 recordings with 12 tracks each. [Compare H-GTCRN-CFPC3-WPE with CFPC + Dual-Path BandGRU](https://lin-gaojun.github.io/cfpc-gtcrn-audio-demo/?compare=bandgru) on the same excerpts.
 
 - **Reference signals** — Clean and Noisy.
 - **Causal models** — SC-GTCRN, DC-GTCRN and H-GTCRN-CFPC-Stream (dedicated epoch 86), using framewise ONNX Runtime.
-- **Noncausal methods** — CFPC (3 iterations), H-GTCRN-CFPC3-WPE, H-GTCRN (IVA mask), AuxIVA (20 iterations) †, ILRMA (50 iterations) † and OGIVE-a-ng (200 iterations).
+- **Noncausal methods** — CFPC (3 iterations), H-GTCRN-CFPC3-WPE, CFPC + Dual-Path BandGRU (wide-SNR model, step 12,000), H-GTCRN (IVA mask), AuxIVA (20 iterations) †, ILRMA (50 iterations) † and OGIVE-a-ng (200 iterations).
 
 Replay the same excerpt in A/B, loop, reverse the order and optionally match active levels with a fixed gain for each track in the current pair. Drag a spectrogram to zoom all tracks together, play the full recordings or download the original WAV files.
 
